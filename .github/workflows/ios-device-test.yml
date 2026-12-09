@@ -1,0 +1,31 @@
+name: Asura iPhone device test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: sp00nznet/ps3recomp
+          ref: e85647a33ce5f9391788f0e3f52ab395a7fe6a89
+          path: ps3recomp
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            runtime/ppu
+      - name: Test translated PPU instructions and build iPhone app
+        run: bash tools/build.sh ps3recomp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AsuraProbe-unsigned
+          path: build/AsuraProbe-unsigned.ipa
+          if-no-files-found: error
