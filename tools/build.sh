@@ -17,7 +17,7 @@ xcrun --sdk iphoneos clang++ "${ios[@]}" "${cxx[@]}" -c "${files[0]}" -o "$build
 xcrun --sdk iphoneos clang++ "${ios[@]}" "${cxx[@]}" -c "${files[1]}" -o "$build/probe.o"
 xcrun --sdk iphoneos clang "${ios[@]}" -fobjc-arc -fblocks -Os -c Sources/App.m -o "$build/app.o"
 xcrun --sdk iphoneos clang++ "${ios[@]}" "$build/app.o" "$build/probe.o" "$build/lift.o" \
-  -framework UIKit -framework Foundation -framework QuartzCore -framework MetalKit -framework Metal -o "$app/AsuraProbe"
+  -framework CoreGraphics -framework UIKit -framework Foundation -framework QuartzCore -framework MetalKit -framework Metal -o "$app/AsuraProbe"
 cp Sources/Info.plist "$app/Info.plist"
 cp "$sdk/LICENSE" "$app/ps3recomp-LICENSE.txt"
 plutil -lint "$app/Info.plist"
